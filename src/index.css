@@ -1,0 +1,210 @@
+@import "tailwindcss";
+
+/* Custom IDE styling */
+:root {
+  --bg-primary: #1e1e2e;
+  --bg-secondary: #181825;
+  --bg-tertiary: #11111b;
+  --accent-primary: #89b4fa;
+  --accent-secondary: #cba6f7;
+  --accent-green: #a6e3a1;
+  --accent-red: #f38ba8;
+  --accent-yellow: #f9e2af;
+  --accent-orange: #fab387;
+  --text-primary: #cdd6f4;
+  --text-secondary: #a6adc8;
+  --text-muted: #6c7086;
+  --border-color: #313244;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-tertiary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* File Explorer tree styles */
+.tree-item {
+  display: flex;
+  align-items: center;
+  padding: 4px 8px;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background-color 0.15s ease;
+}
+
+.tree-item:hover {
+  background-color: rgba(137, 180, 250, 0.1);
+}
+
+.tree-item.active {
+  background-color: rgba(137, 180, 250, 0.2);
+}
+
+/* Terminal styles */
+.xterm {
+  padding: 8px;
+}
+
+/* Tab styles */
+.tab-button {
+  padding: 8px 16px;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.tab-button:hover {
+  color: var(--text-primary);
+  background: rgba(137, 180, 250, 0.05);
+}
+
+.tab-button.active {
+  color: var(--accent-primary);
+  border-bottom-color: var(--accent-primary);
+}
+
+/* Context menu */
+.context-menu {
+  position: fixed;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  padding: 4px;
+  z-index: 1000;
+  min-width: 150px;
+}
+
+.context-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  cursor: pointer;
+  border-radius: 4px;
+  font-size: 13px;
+}
+
+.context-menu-item:hover {
+  background: rgba(137, 180, 250, 0.15);
+}
+
+/* Input styles for rename/create */
+.tree-input {
+  background: var(--bg-tertiary);
+  border: 1px solid var(--accent-primary);
+  color: var(--text-primary);
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-size: 13px;
+  outline: none;
+  width: 120px;
+}
+
+/* Run button */
+.run-button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  background: linear-gradient(135deg, var(--accent-green), #40c057);
+  color: #1e1e2e;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 8px rgba(166, 227, 161, 0.3);
+}
+
+.run-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(166, 227, 161, 0.4);
+}
+
+.run-button:active {
+  transform: translateY(0);
+}
+
+/* Console styles */
+.console-line {
+  font-family: 'Consolas', 'Monaco', monospace;
+  font-size: 12px;
+  padding: 2px 0;
+}
+
+.console-log {
+  color: var(--text-primary);
+}
+
+.console-error {
+  color: var(--accent-red);
+}
+
+.console-warn {
+  color: var(--accent-yellow);
+}
+
+/* Resizer */
+.resizer {
+  background: var(--border-color);
+  cursor: col-resize;
+  transition: background 0.2s ease;
+}
+
+.resizer:hover {
+  background: var(--accent-primary);
+}
+
+/* Status indicator */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.status-running {
+  background: rgba(166, 227, 161, 0.2);
+  color: var(--accent-green);
+}
+
+.status-error {
+  background: rgba(243, 139, 168, 0.2);
+  color: var(--accent-red);
+}
